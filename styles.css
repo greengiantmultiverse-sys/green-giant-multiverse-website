@@ -529,3 +529,61 @@ ul { list-style: none; }
   .contact-box { text-align: center; justify-content: center; }
   .section { padding: 60px 5%; }
 }
+
+/* Shared editorial layout for all portfolio projects */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.portfolio-grid .portfolio-card {
+  grid-column: span 4;
+}
+
+.portfolio-grid .portfolio-card:nth-child(6n + 1) {
+  grid-column: span 7;
+}
+
+.portfolio-grid .portfolio-card:nth-child(6n + 2) {
+  grid-column: span 5;
+}
+
+.portfolio-grid .portfolio-card:nth-child(6n + 6) {
+  grid-column: span 12;
+}
+
+.portfolio-grid .portfolio-img img,
+.portfolio-grid .portfolio-img video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-grid .portfolio-card:nth-child(6n + 1) .portfolio-img {
+  aspect-ratio: 3 / 2;
+}
+
+.portfolio-grid .portfolio-card:nth-child(6n + 2) .portfolio-img,
+.portfolio-grid .portfolio-card:nth-child(6n + 6) .portfolio-img {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-grid .portfolio-card,
+  .portfolio-grid .portfolio-card:nth-child(6n + 1),
+  .portfolio-grid .portfolio-card:nth-child(6n + 2),
+  .portfolio-grid .portfolio-card:nth-child(6n + 6) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+   }
