@@ -613,3 +613,26 @@ ul { list-style: none; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Keep the project cards even; let each card's images use the editorial layout */
+#work > .portfolio-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#work > .portfolio-grid > .portfolio-card,
+#work > .portfolio-grid > .portfolio-card:nth-child(6n + 1),
+#work > .portfolio-grid > .portfolio-card:nth-child(6n + 2),
+#work > .portfolio-grid > .portfolio-card:nth-child(6n + 6) {
+  grid-column: span 1;
+}
+
+@media (max-width: 900px) {
+  #work > .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #work > .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+   }
