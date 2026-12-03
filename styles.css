@@ -636,3 +636,6 @@ ul { list-style: none; }
     grid-template-columns: 1fr;
   }
    }
+#work > .portfolio-grid > .portfolio-card .portfolio-img {
+  aspect-ratio: 16 / 9;
+}
