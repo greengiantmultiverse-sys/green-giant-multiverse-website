@@ -587,3 +587,29 @@ ul { list-style: none; }
     grid-template-columns: 1fr;
   }
    }
+/* Image gallery inside each project card */
+.portfolio-card .portfolio-info > .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.portfolio-card .portfolio-info > .portfolio-grid img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Give each project's first image a wider editorial frame */
+.portfolio-card .portfolio-info > .portfolio-grid img:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 600px) {
+  .portfolio-card .portfolio-info > .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
