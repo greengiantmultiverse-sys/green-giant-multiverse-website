@@ -639,14 +639,18 @@ ul { list-style: none; }
 #work > .portfolio-grid > .portfolio-card .portfolio-img {
   aspect-ratio: 16 / 9;
 }
-#work > .portfolio-grid {
-  display: flex;
-  overflow-x: auto;
-  gap: 24px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-#work > .portfolio-grid > .portfolio-card {
-  flex: 0 0 85%;
-  scroll-snap-align: start;
+/* Swipe row on phone/tablet only; desktop keeps the 3-across grid */
+@media (max-width: 900px) {
+  #work > .portfolio-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 24px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  #work > .portfolio-grid > .portfolio-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
 }
