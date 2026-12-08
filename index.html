@@ -462,44 +462,52 @@
     </div>
   </div>
 </section>
-
+  
+<section id="proposal" class="section">
+  <div class="contact-box">
+    <div>
+      <h2>Send a project proposal</h2>
+      <p>Pick a job type and budget, then send it straight to WhatsApp and I will reply with the next steps.</p>
+      <form class="proposal-form" style="display:flex;flex-direction:column;gap:12px;min-width:260px;">
+        <select id="jobType" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
+          <option value="">What do you need?</option>
+          <option>Graphics design</option>
+          <option>Logo / brand identity</option>
+          <option>Packaging design</option>
+          <option>Apparel (tees, caps)</option>
+          <option>Banners / signage / blinds</option>
+          <option>Marketing material</option>
+          <option>Something else</option>
+        </select>
+        <select id="jobBudget" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
+          <option value="">Budget range?</option>
+          <option>Under ₦50,000</option>
+          <option>₦50,000 - ₦150,000</option>
+          <option>₦150,000 - ₦300,000</option>
+          <option>Above ₦300,000</option>
+          <option>Not sure yet</option>
+        </select>
+        <button type="submit" class="btn btn-green" style="background:#fff;color:#0a5c2f;">Send on WhatsApp</button>
+      </form>
+      <script>
+      document.querySelector('.proposal-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var job = document.getElementById('jobType').value;
+        var budget = document.getElementById('jobBudget').value;
+        if(!job || !budget){ alert('Pick a job type and a budget range first.'); return; }
+        window.open('https://wa.me/2347038655690?text=' + encodeURIComponent('Hello Wisdom, I need ' + job + '. My budget is ' + budget + '.'), '_blank');
+      });
+      </script>
+    </div>
+  </div>
+  </section>
 <!-- ========== CONTACT ========== -->
 <section id="contact" class="section">
   <div class="contact-box">
     <div>
       <h2>Ready to expand your universe?</h2>
       <p>Chat directly on WhatsApp for a quick response, or reach me on any of the channels below. Pick a job type and budget and I will reply with the next steps.</p>
-      <form id="proposal" class="proposal-form" style="display:flex;flex-direction:column;gap:12px;min-width:260px;">
-      <form class="proposal-form" style="display:flex;flex-direction:column;gap:12px;min-width:260px;">
-    <select id="jobType" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
-      <option value="">What do you need?</option>
-      <option>Graphics design</option>
-      <option>Logo / brand identity</option>
-      <option>Packaging design</option>
-      <option>Apparel (tees, caps)</option>
-      <option>Banners / signage / blinds</option>
-      <option>Marketing material</option>
-      <option>Something else</option>
-    </select>
-    <select id="jobBudget" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
-      <option value="">Budget range?</option>
-      <option>Under ₦50,000</option>
-      <option>₦50,000 - ₦150,000</option>
-      <option>₦150,000 - ₦300,000</option>
-      <option>Above ₦300,000</option>
-      <option>Not sure yet</option>
-    </select>
-    <button type="submit" class="btn btn-green" style="background:#fff;color:#0a5c2f;">Send on WhatsApp</button>
-  </form>
-  <script>
-  document.querySelector('.proposal-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    var job = document.getElementById('jobType').value;
-    var budget = document.getElementById('jobBudget').value;
-    if(!job || !budget){ alert('Pick a job type and a budget range first.'); return; }
-    window.open('https://wa.me/2347038655690?text=' + encodeURIComponent('Hello Wisdom, I need ' + job + '. My budget is ' + budget + '.'), '_blank');
-  });
-  </script>
+      
     </div>
     <a class="btn btn-green" href="https://wa.me/2347038655690?text=Hello%20Wisdom%2C%20I%20need%20a%20brand%20identity%20for%20my%20business." target="_blank">Chat on WhatsApp</a>
   </div>
