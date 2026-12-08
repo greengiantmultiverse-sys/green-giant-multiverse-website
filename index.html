@@ -491,13 +491,32 @@
         <button type="submit" class="btn btn-green" style="background:#fff;color:#0a5c2f;">Send on WhatsApp</button>
       </form>
       <script>
-      document.querySelector('.proposal-form').addEventListener('submit', function(e){
-        e.preventDefault();
-        var job = document.getElementById('jobType').value;
-        var budget = document.getElementById('jobBudget').value;
-        if(!job || !budget){ alert('Pick a job type and a budget range first.'); return; }
-        window.open('https://wa.me/2347038655690?text=' + encodeURIComponent('Hello Wisdom, I need ' + job + '. My budget is ' + budget + '.'), '_blank');
-      });
+var jobType = document.getElementById('jobType');
+var otherDetails = document.getElementById('otherDetails');
+
+jobType.addEventListener('change', function() {
+  var isOther = jobType.value === 'Something else';
+  otherDetails.style.display = isOther ? 'block' : 'none';
+  otherDetails.required = isOther;
+});
+
+document.querySelector('.proposal-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  var job = jobType.value;
+  var budget = document.getElementById('jobBudget').value;
+  var details = otherDetails.value.trim();
+
+  if (!job || !budget || (job === 'Something else' && !details)) {
+    alert('Choose a job type and budget, and describe the request if you selected Something else.');
+    return;
+  }
+
+  var request = job === 'Something else' ? details : job;
+  var message = 'Hello Wisdom, I need ' + request + '. My budget is ' + budget + '.';
+
+  window.open('https://wa.me/2347038655690?text=' + encodeURIComponent(message), '_blank');
+});
       </script>
     </div>
   </div>
