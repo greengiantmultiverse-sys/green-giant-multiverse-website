@@ -461,7 +461,36 @@
       </div>
     </div>
   </div>
+  <form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="ac0918b4-8715-4224-bdf2-7014e39838a4">
+  <input type="hidden" name="subject" value="Green Giant Multiverse Reviews">
+  <input type="hidden" name="from_name" value="Green Giant Website">
+
+  <label>
+    Your name
+    <input type="text" name="name" required>
+  </label>
+
+  <label>
+    Rating
+    <select name="rating" required>
+      <option value="">Choose a rating</option>
+      <option value="5 stars">5 stars</option>
+      <option value="4 stars">4 stars</option>
+      <option value="3 stars">3 stars</option>
+      <option value="2 stars">2 stars</option>
+      <option value="1 star">1 star</option>
+    </select>
+  </label>
+
+  <label>
+    Your review
+    <textarea name="message" required></textarea>
+  </label>
 </section>
+
+  <button type="submit">Submit review</button>
+  </form>
   
 <section id="proposal" class="section">
   <div class="contact-box">
