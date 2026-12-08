@@ -423,7 +423,68 @@
 </article>
 </div>
   </section>
-     <!-- ========== TESTIMONIALS ========== -->
+  <button type="submit">Submit review</button>
+  </form>
+  
+<section id="proposal" class="section">
+  <div class="contact-box">
+    <div>
+      <h2>Send a project proposal</h2>
+      <p>Pick a job type and budget, then send it straight to WhatsApp and I will reply with the next steps.</p>
+      <form class="proposal-form" style="display:flex;flex-direction:column;gap:12px;min-width:260px;">
+        <select id="jobType" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
+          <option value="">What do you need?</option>
+          <option>Graphics design</option>
+          <option>Logo / brand identity</option>
+          <option>Packaging design</option>
+          <option>Apparel (tees, caps)</option>
+          <option>Banners / signage / blinds</option>
+          <option>Marketing material</option>
+          <option>Something else</option>
+        </select>
+        <textarea id="otherDetails" placeholder="Describe what you need" style="display:none;padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;"></textarea>
+        <select id="jobBudget" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
+          <option value="">Budget range?</option>
+          <option>Under ₦50,000</option>
+          <option>₦50,000 - ₦150,000</option>
+          <option>₦150,000 - ₦300,000</option>
+          <option>Above ₦300,000</option>
+          <option>Not sure yet</option>
+        </select>
+        <button type="submit" class="btn btn-green" style="background:#fff;color:#0a5c2f;">Send on WhatsApp</button>
+      </form>
+      <script>
+var jobType = document.getElementById('jobType');
+var otherDetails = document.getElementById('otherDetails');
+
+jobType.addEventListener('change', function() {
+  var isOther = jobType.value === 'Something else';
+  otherDetails.style.display = isOther ? 'block' : 'none';
+  otherDetails.required = isOther;
+});
+
+document.querySelector('.proposal-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  var job = jobType.value;
+  var budget = document.getElementById('jobBudget').value;
+  var details = otherDetails.value.trim();
+
+  if (!job || !budget || (job === 'Something else' && !details)) {
+    alert('Choose a job type and budget, and describe the request if you selected Something else.');
+    return;
+  }
+
+  var request = job === 'Something else' ? details : job;
+  var message = 'Hello Wisdom, I need ' + request + '. My budget is ' + budget + '.';
+
+  window.open('https://wa.me/2347038655690?text=' + encodeURIComponent(message), '_blank');
+});
+      </script>
+    </div>
+  </div>
+  </section>
+  <!-- ========== TESTIMONIALS ========== -->
 <section id="testimonials" class="section">
   <div class="section-header">
     <h2>What Clients Say</h2>
@@ -488,68 +549,6 @@
     <textarea name="message" required></textarea>
   </label>
 </section>
-
-  <button type="submit">Submit review</button>
-  </form>
-  
-<section id="proposal" class="section">
-  <div class="contact-box">
-    <div>
-      <h2>Send a project proposal</h2>
-      <p>Pick a job type and budget, then send it straight to WhatsApp and I will reply with the next steps.</p>
-      <form class="proposal-form" style="display:flex;flex-direction:column;gap:12px;min-width:260px;">
-        <select id="jobType" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
-          <option value="">What do you need?</option>
-          <option>Graphics design</option>
-          <option>Logo / brand identity</option>
-          <option>Packaging design</option>
-          <option>Apparel (tees, caps)</option>
-          <option>Banners / signage / blinds</option>
-          <option>Marketing material</option>
-          <option>Something else</option>
-        </select>
-        <textarea id="otherDetails" placeholder="Describe what you need" style="display:none;padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;"></textarea>
-        <select id="jobBudget" required style="padding:12px 14px;border-radius:8px;border:none;font-size:0.95rem;">
-          <option value="">Budget range?</option>
-          <option>Under ₦50,000</option>
-          <option>₦50,000 - ₦150,000</option>
-          <option>₦150,000 - ₦300,000</option>
-          <option>Above ₦300,000</option>
-          <option>Not sure yet</option>
-        </select>
-        <button type="submit" class="btn btn-green" style="background:#fff;color:#0a5c2f;">Send on WhatsApp</button>
-      </form>
-      <script>
-var jobType = document.getElementById('jobType');
-var otherDetails = document.getElementById('otherDetails');
-
-jobType.addEventListener('change', function() {
-  var isOther = jobType.value === 'Something else';
-  otherDetails.style.display = isOther ? 'block' : 'none';
-  otherDetails.required = isOther;
-});
-
-document.querySelector('.proposal-form').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  var job = jobType.value;
-  var budget = document.getElementById('jobBudget').value;
-  var details = otherDetails.value.trim();
-
-  if (!job || !budget || (job === 'Something else' && !details)) {
-    alert('Choose a job type and budget, and describe the request if you selected Something else.');
-    return;
-  }
-
-  var request = job === 'Something else' ? details : job;
-  var message = 'Hello Wisdom, I need ' + request + '. My budget is ' + budget + '.';
-
-  window.open('https://wa.me/2347038655690?text=' + encodeURIComponent(message), '_blank');
-});
-      </script>
-    </div>
-  </div>
-  </section>
 <!-- ========== CONTACT ========== -->
 <section id="contact" class="section">
   <div class="contact-box">
