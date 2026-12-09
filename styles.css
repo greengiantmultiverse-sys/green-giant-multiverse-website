@@ -654,3 +654,60 @@ ul { list-style: none; }
     scroll-snap-align: start;
   }
 }
+/* ========== REVIEW FORM ========== */
+#testimonials form {
+  max-width: 560px;
+  margin: 48px auto 0;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#testimonials form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green);
+}
+#testimonials form input[type="text"],
+#testimonials form select,
+#testimonials form textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--gray-100);
+}
+#testimonials form input:focus,
+#testimonials form select:focus,
+#testimonials form textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  background: white;
+}
+#testimonials form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+#testimonials form button[type="submit"] {
+  background: var(--yellow);
+  color: var(--green-dark);
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+#testimonials form button[type="submit"]:hover {
+  background: var(--yellow-hover);
+  transform: translateY(-2px);
+}
