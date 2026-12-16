@@ -711,16 +711,27 @@ ul { list-style: none; }
   background: var(--yellow-hover);
   transform: translateY(-2px);
 }
-/* Image accordion: Graphic Design Portfolio */
+/* Green Giant accordion height fix.
+   Replaces the "Image accordion: Graphic Design Portfolio" block at the
+   bottom of styles.css (lines 714-743 in the current file).
+   Scope: desktop only (min-width 1025px, hover). The 900px swipe row and
+   the 600px single-column grid are untouched.
+   Cause it fixes: the collapsed row had no height cap, so each card grew to
+   its tallest content (one long caption at 22 words inside a 117px column),
+   which pushed the whole row to 594px. Now the row is a fixed 460px strip. */
+
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   .portfolio-grid.is-accordion {
     display: flex;
-    gap: 12px;
+    gap: 10px;
+    align-items: stretch;
   }
 
   .portfolio-grid.is-accordion > .portfolio-card {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
+    height: 460px;
     overflow: hidden;
     transition: flex-grow 0.4s ease;
   }
@@ -731,13 +742,62 @@ ul { list-style: none; }
     transform: none;
   }
 
-  .portfolio-grid.is-accordion > .portfolio-card .portfolio-info > .portfolio-grid {
-    grid-template-columns: 1fr;
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-img {
+    display: none;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info {
+    position: relative;
+    height: 100%;
+    padding: 0;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info > .portfolio-grid {
+    display: block;
+    height: 100%;
+    gap: 0;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info > .portfolio-grid > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info > .portfolio-grid > *:not(:first-child) {
+    display: none;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info h3 {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    margin: 0;
+    z-index: 2;
+    color: #fff;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    max-height: 2.5em;
+    overflow: hidden;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card:hover > .portfolio-info h3,
+  .portfolio-grid.is-accordion > .portfolio-card:focus-within > .portfolio-info h3 {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-grid.is-accordion > .portfolio-card {
+  .portfolio-grid.is-accordion > .portfolio-card,
+  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-info h3 {
     transition: none;
   }
-}
+   }
+
