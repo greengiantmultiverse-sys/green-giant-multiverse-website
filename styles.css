@@ -711,3 +711,33 @@ ul { list-style: none; }
   background: var(--yellow-hover);
   transform: translateY(-2px);
 }
+/* Image accordion: Graphic Design Portfolio */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .portfolio-grid.is-accordion {
+    display: flex;
+    gap: 12px;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.4s ease;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card:hover,
+  .portfolio-grid.is-accordion > .portfolio-card:focus-within {
+    flex-grow: 6;
+    transform: none;
+  }
+
+  .portfolio-grid.is-accordion > .portfolio-card .portfolio-info > .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid.is-accordion > .portfolio-card {
+    transition: none;
+  }
+}
