@@ -721,13 +721,13 @@ ul { list-style: none; }
    which pushed the whole row to 594px. Now the row is a fixed 460px strip. */
 
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-  .portfolio-grid.is-accordion {
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) {
     display: flex;
     gap: 10px;
     align-items: stretch;
   }
 
-  .portfolio-grid.is-accordion > .portfolio-card {
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card {
     position: relative;
     flex: 1 1 0;
     min-width: 0;
@@ -736,13 +736,71 @@ ul { list-style: none; }
     transition: flex-grow 0.4s ease;
   }
 
-  .portfolio-grid.is-accordion > .portfolio-card:hover,
-  .portfolio-grid.is-accordion > .portfolio-card:focus-within {
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card:hover,
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card:focus-within {
     flex-grow: 6;
     transform: none;
   }
 
-  .portfolio-grid.is-accordion > .portfolio-card > .portfolio-img {
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-img {
+    display: none;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info {
+    position: relative;
+    height: 100%;
+    padding: 0;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info > .portfolio-grid {
+    display: block;
+    height: 100%;
+    gap: 0;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info > .portfolio-grid > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info > .portfolio-grid > *:not(:first-child) {
+    display: none;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info h3 {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    margin: 0;
+    z-index: 2;
+    color: #fff;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    max-height: 2.5em;
+    overflow: hidden;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card:hover > .portfolio-info h3,
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card:focus-within > .portfolio-info h3 {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card,
+  :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info h3 {
+    transition: none;
+  }
+}
+
     display: none;
   }
 
