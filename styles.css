@@ -802,4 +802,205 @@ ul { list-style: none; }
   :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info h3 {
     transition: none;
   }
+   /* ============================================================
+   GREEN GIANT MULTIVERSE - CAPABILITIES IN MOTION (Home) v2
+   Replace the previous "CAPABILITIES IN MOTION (Home)" block at
+   the very bottom of styles.css (the one that started with
+   .motion-section and ended with the .motion-card figcaption
+   reduced-motion rule) with everything below.
+
+   Browser-native only: CSS + inline SVG. No <video>, no JS,
+   no new images, no new fonts.
+
+   Design rule used throughout: each element's DEFAULT CSS state
+   is the finished composition; the @keyframes only animate the
+   entrance and the exit. So prefers-reduced-motion: reduce
+   leaves a complete, static piece of art instead of a blank box.
+   ============================================================ */
+
+/* ---------- shell ---------- */
+.motion-band { background: var(--green-dark); border-top: 1px solid rgba(255,255,255,0.06); }
+.motion-band .section-header h2 { color: #fff; }
+.motion-band .section-header p { color: rgba(255,255,255,0.76); max-width: 620px; margin-left: auto; margin-right: auto; }
+
+.motion-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1024px) { .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .motion-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+.motion-card {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #04120a;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.28);
 }
+.motion-card figcaption { padding: 16px 18px 20px; }
+.motion-card figcaption span {
+  display: block; font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--yellow); margin-bottom: 6px;
+}
+.motion-card figcaption h3 { font-size: 1rem; line-height: 1.3; margin-bottom: 6px; color: #fff; }
+.motion-card figcaption p { font-size: 0.85rem; line-height: 1.5; color: rgba(255,255,255,0.72); }
+
+.mv-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #0d4f28 0%, #051a0d 72%);
+}
+.mv-stage svg { display: block; }
+
+/* ---------- 1. brand identity ---------- */
+/* the mark draws itself, the palette locks in, one light sweeps once */
+.mv-identity .mv-mark { width: 52%; height: auto; overflow: visible; }
+.mv-mark circle, .mv-mark path {
+  fill: none; stroke: #fff; stroke-width: 6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.mv-ring { stroke-dasharray: 390; stroke-dashoffset: 0; animation: mv-draw-ring 9s cubic-bezier(.6,.02,.2,1) infinite; }
+.mv-peak { stroke-dasharray: 122; stroke-dashoffset: 0; animation: mv-draw-peak 9s cubic-bezier(.6,.02,.2,1) .45s infinite; }
+.mv-bar  { stroke-dasharray: 52;  stroke-dashoffset: 0; animation: mv-draw-bar  9s cubic-bezier(.6,.02,.2,1) .85s infinite; }
+@keyframes mv-draw-ring { 0% { stroke-dashoffset: 390; } 16%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 390; } }
+@keyframes mv-draw-peak { 0% { stroke-dashoffset: 122; } 18%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 122; } }
+@keyframes mv-draw-bar  { 0% { stroke-dashoffset: 52;  } 20%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 52; } }
+
+.mv-swatches { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); display: flex; gap: 7px; }
+.mv-swatches i {
+  display: block; width: 26px; height: 26px; border-radius: 7px;
+  background: #fff; animation: mv-pop 9s ease-out 1.4s infinite;
+}
+.mv-swatches i:nth-child(2) { background: var(--yellow); animation-delay: 1.55s; }
+.mv-swatches i:nth-child(3) { background: var(--green-mid); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); animation-delay: 1.7s; }
+@keyframes mv-pop {
+  0% { opacity: 0; transform: scale(.5); }
+  12%, 84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(.5); }
+}
+.mv-identity .mv-stage::after {
+  content: ""; position: absolute; inset: -40% -60%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.16) 50%, transparent 58%);
+  transform: translateX(-70%);
+  animation: mv-sweep 9s ease-in-out 2.4s infinite;
+}
+@keyframes mv-sweep { 0% { transform: translateX(-70%); } 20%, 100% { transform: translateX(70%); } }
+
+/* ---------- 2. packaging ---------- */
+/* the printed label drops onto the dieline, the ruler draws down, one glint */
+.mv-packaging .mv-carton {
+  position: relative; width: 46%; aspect-ratio: 3 / 4;
+  background: #fff; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+.mv-packaging .mv-label {
+  position: absolute; left: 9%; right: 9%; top: 16%; height: 40%;
+  border-radius: 3px;
+  background: linear-gradient(160deg, var(--green-mid), var(--green-dark));
+  animation: mv-drop 8s cubic-bezier(.22,1.25,.36,1) infinite;
+}
+.mv-label::after {
+  content: ""; position: absolute; inset: 26% 22%;
+  border: 2px solid rgba(255,255,255,0.85); border-radius: 2px;
+}
+@keyframes mv-drop {
+  0% { opacity: 0; transform: translateY(-140%); }
+  18%, 84% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-140%); }
+}
+.mv-packaging .mv-carton::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 44%, rgba(255,255,255,0.55) 50%, transparent 56%);
+  transform: translateX(-120%);
+  animation: mv-glint 8s ease-in-out 1.8s infinite;
+}
+@keyframes mv-glint { 0% { transform: translateX(-120%); } 18%, 100% { transform: translateX(120%); } }
+.mv-packaging .mv-rule {
+  position: absolute; left: 9%; top: 14%; bottom: 14%; width: 14px;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.6) 0 1px, transparent 1px 9px);
+  transform-origin: top;
+  animation: mv-grow 8s ease-out infinite;
+}
+@keyframes mv-grow {
+  0% { opacity: 0; transform: scaleY(0); }
+  10%, 84% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+/* ---------- 3. apparel ---------- */
+/* the chest mark settles onto the fabric, a short spark burst, then rest */
+.mv-apparel .mv-tee { width: 58%; height: auto; }
+.mv-tee .mv-body { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.8); stroke-width: 3.5; stroke-linejoin: round; }
+.mv-tee .mv-print {
+  fill: none; stroke: var(--yellow); stroke-width: 5.5; stroke-linecap: round;
+  transform-box: fill-box; transform-origin: center;
+  animation: mv-settle 7s cubic-bezier(.2,1.2,.3,1) .3s infinite;
+}
+@keyframes mv-settle {
+  0% { opacity: 0; transform: scale(.55); }
+  22% { opacity: 1; transform: scale(1.08); }
+  32%, 84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(.55); }
+}
+.mv-apparel .mv-sparks { position: absolute; inset: 0; pointer-events: none; }
+.mv-sparks i {
+  position: absolute; left: 50%; top: 42%; width: 4px; height: 4px;
+  border-radius: 50%; background: #fff; opacity: 0;
+  animation: mv-burst 7s ease-out 1s infinite;
+}
+.mv-sparks i:nth-child(2) { animation-delay: 1.05s; }
+.mv-sparks i:nth-child(3) { animation-delay: 1.1s; }
+.mv-sparks i:nth-child(4) { animation-delay: 1.15s; }
+.mv-sparks i:nth-child(5) { animation-delay: 1.2s; }
+.mv-sparks i:nth-child(6) { animation-delay: 1.25s; }
+.mv-sparks i:nth-child(7) { animation-delay: 1.3s; }
+.mv-sparks i:nth-child(8) { animation-delay: 1.35s; }
+@keyframes mv-burst {
+  0%, 52% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  60% { opacity: .9; }
+  80%, 100% { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) scale(1); }
+}
+
+/* ---------- 4. marketing ---------- */
+/* one grid, one scan line, the formats snap into place behind it */
+.mv-marketing .mv-scan {
+  position: relative; width: 66%; aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255,255,255,0.28); border-radius: 8px;
+  overflow: hidden; background: rgba(255,255,255,0.04);
+}
+.mv-scan::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.mv-sheet { position: absolute; background: #fff; border-radius: 3px; animation: mv-snap 8s cubic-bezier(.2,1.1,.3,1) infinite; }
+.mv-sheet.s1 { left: 9%;  top: 13%; width: 44%; height: 58%; }
+.mv-sheet.s2 { right: 9%; top: 13%; width: 29%; height: 27%; animation-delay: .12s; }
+.mv-sheet.s3 { right: 9%; bottom: 15%; width: 29%; height: 25%; animation-delay: .24s; }
+@keyframes mv-snap {
+  0% { opacity: 0; transform: translateY(14px) scale(.94); }
+  16%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(14px) scale(.94); }
+}
+.mv-scanline {
+  position: absolute; left: -10%; right: -10%; top: 0; height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent calc(100% - 3px), rgba(230,216,53,0.9) 0);
+  animation: mv-scan 8s ease-in-out infinite;
+}
+@keyframes mv-scan {
+  0% { opacity: 0; transform: translateY(-100%); }
+  6% { opacity: 1; }
+  46%, 84% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+/* ---------- reduced motion: show the finished art, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-band *, .motion-band *::before, .motion-band *::after { animation: none !important; }
+  .mv-sparks i { display: none; }
+}
+
