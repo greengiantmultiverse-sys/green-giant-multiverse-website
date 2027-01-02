@@ -802,6 +802,7 @@ ul { list-style: none; }
   :is(.portfolio-grid.is-accordion, .portfolio-grid:has(> .portfolio-card:only-child):not(:has(video)):not(:has(.portfolio-img))) > .portfolio-card > .portfolio-info h3 {
     transition: none;
   }
+}
    /* ============================================================
    GREEN GIANT MULTIVERSE - CAPABILITIES IN MOTION (Home) v2
    Replace the previous "CAPABILITIES IN MOTION (Home)" block at
